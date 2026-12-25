@@ -12,7 +12,7 @@ In this paper, we study budgeted capability distillation from a large teacher mo
 smaller student model \(S\), with total training-token budget \(B\). Let
 \(\mathcal{C}=\{c_1,\ldots,c_{|\mathcal{C}|}\}\) denote a set of measurable
 capabilities\rev{, here the eight core capabilities of Appendix Table~\ref{tab:capabilities-benchmarks},} and let \(s_k(M)\) be model \(M\)'s benchmark score on capability
-\(c_k\). A distillation strategy \(\pi\) specifies how data is generated, how
+\(c_k\). \rev{Following prior work~\citep{harding2024capability,springer2026geometry}, a capability is a model's output behavior in the contexts where it is used, including reasonable ways of eliciting it; benchmarks only supply contexts to probe it.} A distillation strategy \(\pi\) specifies how data is generated, how
 the teacher is queried, and how tokens are allocated across capabilities,
 assigning budgets \(\{b_k\}\) with \(\sum_k b_k\le B\), and producing a
 distilled student \(S_\pi\).
