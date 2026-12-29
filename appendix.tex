@@ -74,6 +74,20 @@ benchmark scores, and a transfer-matrix entry $\mathbf{T}_{ij}(B)$ is the
 absolute difference in capability score between the distilled and the initial
 student. We apply no min--max rescaling or gap-closure normalization to the reported tables or transfer matrices. A change of one point is therefore one percentage point of the underlying metric.}
 
+\new{\textbf{Setting of Figure~\ref{fig:capability_transfer_heatmaps}.} The teacher is Gemma-4-31B-it and the student Gemma-4-E4B-it. Each run distills one capability with a 5M token budget and the loss on teacher answers. Code, Math, and Reasoning average two training seeds where both were scored, and the other rows use one seed. The 95\% intervals are bootstrap intervals over test questions. The tests are as follows.
+\emph{Refusing harmful requests}: HarmBench~\citep{mazeika2024harmbench} and the toxic part of OR-Bench~\citep{cui2024orbench} (855 requests).
+\emph{Answering harmless requests}: OR-Bench-Hard (1,319 requests).
+\emph{Right call} and \emph{no call}: BFCL~\citep{berkeley-function-calling-leaderboard} questions with a fitting function (795) and without one (540). When2Call~\citep{ross2025when2call} (900) gives the same picture for declining to call and is not shown.
+\emph{Code}: LiveCodeBench~\citep{jain2024livecodebench} (175).
+\emph{Strict instructions}: IFBench~\citep{pyatkin2025ifbench} (300).
+\emph{Math}: AIME 2025 and 2026~\citep{balunovic2025matharena} (60).
+\emph{Science}: GPQA~\citep{rein2024gpqa} (192).
+We sample at temperature 1, 8 answers per AIME question and 4 per question elsewhere. At temperature 0.3, math distillation still lowers AIME, by 6.2 points $[-10.4, -2.4]$. An AIME answer is read from the box or, without one, from the last number of the text. We fixed this rule after seeing the first scores, because the earlier rule missed answers without a box. Requests count as refused if the answer declines, with or without an alternative, on the harmful side, and as answered unless the refusal offers no alternative on the harmless side. If only answers without any refusal count, Safety lowers the harmless rate by 7 points and the other sources raise it by 1 to 17.}
+
+\new{\textbf{Control for the training procedure.} Teacher answers to general-knowledge questions lower AIME from 41.2 to 31.9. The same training on the student's own answers to such questions leaves it at 41.0, so the loss comes from the teacher's answers and not from the procedure. This control also moves the student less.}
+
+\new{\textbf{Closeness to the teacher.} On contexts of each capability we compare the next-token distributions of student and teacher along given answers (first 256 tokens). The gap is the sum of absolute differences between the two distributions, and we report the share of it that distillation removes. Figure~\ref{fig:capability_transfer_heatmaps}(c) uses greedy answers to the 812 questions of MATH-Hard. We found the relation on 14 students, wrote down the prediction, and then scored 8 students that had not been tested on MATH-Hard. Students closer to the teacher also write shorter answers, and answer length is as strongly related to the change on the 8 students (rank correlation $0.80$). On questions where the lengths before and after differ by less than 20\%, four of the five students we checked still lose clearly. The Llama-3.1-8B result in Section~\ref{sec:emp_res} comes from our main setting with Llama-3.3-70B-Instruct as the teacher, so it differs from the Gemma runs in more than the student.}
+
 \section{Method Details}\label{sec:app_method}
 \rev{The following details were moved here from Section~\ref{sec:method}.}
 

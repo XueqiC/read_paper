@@ -5,6 +5,17 @@
 measure cross-capability transfer under single-target distillation
 (Section~\ref{sec:emp_res}), and state the allocation problem (Section~\ref{sec:prelim:problem}).}
 
+%==================== Figure: empirical study (top float), drawn by results/pairs/fig_paper.py from measured scores ====================
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figure/study_pairs.pdf}
+  \vspace{-1.4em}
+  \caption{\new{Distilling one capability at a time (rows). (a) Change in score. Boxes mark the distilled capability, bold marks changes of at least 3 points whose 95\% interval excludes zero, and empty cells were not measured. (b) Share of the gap to the teacher's output distribution that closes. (c) MATH-Hard against the math gap closed for the 14 students on which we found the relation and 8 that we predicted.}}
+  \label{fig:capability_transfer_heatmaps}
+  \label{fig:budget_waste_mechanism}
+  \vspace{-0.6em}
+\end{figure*}
+
 \subsection{\rev{Capability Distillation under a Token Budget}}
 \label{sec:prelim:setup}
 
@@ -57,39 +68,22 @@ under capability distillation is characterized by the capability transfer matrix
 where \( \mathbf{T}_{ij}(B) \) quantifies the effect of distilling
 toward capability \( c_i \) on the performance of capability \( c_j \).
 Non-zero off-diagonal entries indicate interdependence between capabilities.
+\new{We say that $c_i$ \emph{helps} $c_j$ if $\mathbf{T}_{ij}(B)>0$, and \emph{pulls against} $c_j$ if $\mathbf{T}_{ij}(B)<0$.}
 \end{definition}
 
 \vspace{-0.6em}
 \subsection{\rev{Cross-Capability Transfer in Single-Target Distillation}}
 \label{sec:emp_res}
 
-\rev{We distill Llama-3.3-70B-Instruct into Llama-3.1-8B-Instruct under fixed
-token budgets, one target capability at a time, and evaluate the student on all
-benchmarks to form the transfer matrix of Definition~\ref{def:cap_interdependence}
-(strategies and settings in Appendix~\ref{sec:app_em}). All benchmark metrics are accuracies or success rates on a $0$--$100$ scale. A capability score is the unweighted mean over its benchmarks, and each entry of the transfer matrix is an absolute difference in these points, without further rescaling.}
+\new{We distill Gemma-4-31B-it into Gemma-4-E4B-it with 5M tokens of teacher answers for one capability at a time, adding Safety as a ninth source. We test both sides of behaviors that can trade off, and measure how much of the gap to the teacher's output distribution closes (Appendix~\ref{sec:app_em}).}
 
-%==================== Figure 1: empirical study (top float; all four panels share one height) ====================
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figure/study.pdf}
-  \vspace{-1.2em}
-  \caption{\rev{Exploratory study. (a--b) Cross-capability transfer under single-capability distillation. Larger budgets sharpen target gains and tend to expose stronger negative transfer. (c--d) Budget waste. Extra tokens yield smaller target gains and more spillover to non-target capabilities.}}
-  \label{fig:capability_transfer_heatmaps}
-  \label{fig:budget_waste_mechanism}
-  % sub-figure labels for the panels drawn inside study.pdf (a)-(d)
-  \phantomsubcaption\label{fig:heatmap_small}%
-  \phantomsubcaption\label{fig:heatmap_large}%
-  \phantomsubcaption\label{fig:diminishing_returns}%
-  \phantomsubcaption\label{fig:rising_spillover}%
-  \vspace{-0.6em}
-\end{figure*}
+\new{\textbf{Observation 1: Teach a student math, and it refuses less.}
+None of the eight other sources teaches refusal, yet all of them make the student answer more harmless requests ($+11$ to $+23$ points) and refuse fewer harmful ones ($-1$ to $-7$, six of them clearly). Safety makes it answer 39 points fewer harmless requests, although the teacher answers more of them than the student did (7 points if refusals with an alternative never count as answers). Tool calling shows no such trade-off.}
 
-\textbf{Observation 1: Distilling a specific capability redistributes performance across other capabilities in a budget-dependent manner.}
-\rev{Figure~\ref{fig:capability_transfer_heatmaps}(a--b) shows the transfer matrices at a small and a large budget. The off-diagonal mass stays non-zero in both, so optimizing one capability also moves the others. The pattern shifts with the budget. At small budgets the changes are weak and diffuse, while at large budgets the diagonal sharpens and negative entries appear for specific non-targets.}
+\new{\textbf{Observation 2: The closer the student gets to its teacher at math, the worse it gets at math.}
+The six sources in Figure~\ref{fig:capability_transfer_heatmaps}(b) close 10 to 32\% of their own gap, yet none clearly gains on its own tests, and math distillation lowers AIME from 41.2 to 29.8. Over 22 students, MATH-Hard falls as the math gap closes (rank correlation $-0.88$, and $-0.71$ on the 8 predicted students). Spending 0.5M, 5M, and 20M tokens on math changes it by $-0.2$, $-4.9$, and $-7.1$ points, so extra budget is harmful, not just wasted. This does not hold for every student. Llama-3.1-8B, distilled from Llama-3.3-70B, starts at 20.0 instead of 83.7 and gains 7.5 points from 20M tokens. Imitation without ability is known~\citep{gudibande2023false,stanton2021does}. Here the two move apart. Why is open.}
 
-\textbf{Observation 2: Capability distillation exhibits substantial budget waste
-due to diminishing returns and negative spillover.}
-\rev{For the targets that improve most, the marginal gain from 20M$\rightarrow$80M tokens is larger than that from 80M$\rightarrow$150M (\emph{diminishing returns}, Figure~\ref{fig:diminishing_returns}). Over the same range, the drop on non-target capabilities grows with the target's budget (\emph{negative spillover}, Figure~\ref{fig:rising_spillover}). Past a capability-specific knee point, extra tokens seem to buy little target benefit and add cross-capability degradation. Each effect is familiar on its own. Off-target drops resemble catastrophic forgetting~\citep{kirkpatrick2017overcoming,luo2023empirical}, and saturation is ordinary diminishing returns. An allocator can use their \emph{structure}, since transfer is signed, source-specific, and budget-dependent.}
+\new{\textbf{Intuition.} Capabilities share parameters, so supervision for one shifts behavior that was never supervised, and the same tokens can help one student and harm another. Neither tokens spent nor closeness to the teacher tells what was gained. The allocator must follow measured changes and penalize losses.}
 
 \subsection{\rev{Target-Oriented Budget Allocation}}
 \label{sec:prelim:problem}
