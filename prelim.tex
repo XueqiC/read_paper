@@ -27,8 +27,8 @@ a weighted mixture of distillation objectives:
 \begin{aligned}
 \min_{S,\,\mathbf{w}} \;&
 \mathbb{E}_{x\sim \mathcal{D}_{\mathbf{w}}}
-\!\left[\ell\!\left(S(x),T(x)\right)\right] \quad\
-\text{s.t.} \quad\
+\!\left[\ell\!\left(S(x),T(x)\right)\right] \\
+\text{s.t.} \;\;&
 \mathbf{w}\in\Delta_{|\mathcal{C}|},\; \mathrm{cost}(S;S_0)\le B .
 \end{aligned}
 \end{equation}
@@ -69,7 +69,7 @@ benchmarks to form the transfer matrix of Definition~\ref{def:cap_interdependenc
 (strategies and settings in Appendix~\ref{sec:app_em}). All benchmark metrics are accuracies or success rates on a $0$--$100$ scale. A capability score is the unweighted mean over its benchmarks, and each entry of the transfer matrix is an absolute difference in these points, without further rescaling.}
 
 %==================== Figure 1: empirical study (top float; all four panels share one height) ====================
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
   \includegraphics[width=\linewidth]{figure/study.pdf}
   \vspace{-1.2em}
@@ -82,7 +82,7 @@ benchmarks to form the transfer matrix of Definition~\ref{def:cap_interdependenc
   \phantomsubcaption\label{fig:diminishing_returns}%
   \phantomsubcaption\label{fig:rising_spillover}%
   \vspace{-0.6em}
-\end{figure}
+\end{figure*}
 
 \textbf{Observation 1: Distilling a specific capability redistributes performance across other capabilities in a budget-dependent manner.}
 \rev{Figure~\ref{fig:capability_transfer_heatmaps}(a--b) shows the transfer matrices at a small and a large budget. The off-diagonal mass stays non-zero in both, so optimizing one capability also moves the others. The pattern shifts with the budget. At small budgets the changes are weak and diffuse, while at large budgets the diagonal sharpens and negative entries appear for specific non-targets.}

@@ -1,7 +1,7 @@
 \section{Methodology}
 \label{sec:method}
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
   \includegraphics[width=\linewidth]{figure/overview.pdf}
   \vspace{-1.4em}
@@ -9,7 +9,7 @@
   task's capability priorities $\mathbf{r}_\tau$. ReAD then repeats three steps until the budget $B$ is spent. \textbf{(2)} A bandit selects the allocation $\mathbf{w}_t$ by UCB. \textbf{(3)} The student is distilled on teacher outputs for prompts sampled from $\mathbf{w}_t$. \textbf{(4)} The measured capability change gives a proxy reward, which updates the bandit.}}
   \label{fig:overview}
   \vspace{-0.8em}
-\end{figure}
+\end{figure*}
 
 ReAD treats Problem~\ref{prob:budget_alloc} as state-dependent budget allocation
 over capabilities \rev{(Figure~\ref{fig:overview})}. \rev{It first sets task-conditioned capability priorities. Then, at each step, it} generates
@@ -61,11 +61,13 @@ $\Delta\mathbf{s}^{(m)}_\tau=\mathbf{s}(S^{(m)})-\mathbf{s}(S_0)$. The
 identifier is pretrained to predict the utility change from the capability
 change,}
 \begin{equation}
-\min_\phi
-\sum_{(\tau,m)}
+\begin{aligned}
+\min_\phi\;
+&\sum_{(\tau,m)}
 \Big(\Delta U^{(m)}_\tau
-- g_\phi(\mathcal{D}^{\mathrm{spec}}_\tau)^\top\Delta\mathbf{s}^{(m)}_\tau\Big)^2
-+\lambda_{\mathrm{ent}}\,\mathcal{H}\!\left(g_\phi(\mathcal{D}^{\mathrm{spec}}_\tau)\right),
+- g_\phi(\mathcal{D}^{\mathrm{spec}}_\tau)^\top\Delta\mathbf{s}^{(m)}_\tau\Big)^2 \\
+&+\lambda_{\mathrm{ent}}\,\mathcal{H}\!\left(g_\phi(\mathcal{D}^{\mathrm{spec}}_\tau)\right),
+\end{aligned}
 \label{eq:req_pretrain}
 \end{equation}
 \rev{where the entropy penalty discourages near-uniform priority vectors.
@@ -107,12 +109,15 @@ At each step, ReAD selects an allocation $\mathbf{w}_t$ from a finite candidate 
 After the update, ReAD measures the probe-profile change
 $\Delta\mathbf{s}^{\mathrm{probe}}_t=\mathbf{s}^{\mathrm{probe}}(S_{t+1})-\mathbf{s}^{\mathrm{probe}}(S_t)$ and forms
 \begin{equation}
+\begin{aligned}
 \widehat{R}_t
-=\mathbf{r}_\tau^\top\Delta\mathbf{s}^{\mathrm{probe}}_t
+&=\mathbf{r}_\tau^\top\Delta\mathbf{s}^{\mathrm{probe}}_t
 -\beta\,\mathrm{Spill}_t
--\lambda\,\mathrm{cost}_t, \quad\ \mathrm{Spill}_t=
+-\lambda\,\mathrm{cost}_t, \\
+\mathrm{Spill}_t&=
 \sum_{c\in\mathcal{C}_{\mathrm{pri}}}
  r_{\tau,c}\,[-\Delta s^{\mathrm{probe}}_{t,c}]_+
+\end{aligned}
 \label{eq:reward}
 \end{equation}
 Here $\mathcal{C}_{\mathrm{pri}}$ contains the top-$k$ \rev{(prioritized)} capabilities under $\mathbf{r}_\tau$, and $\mathrm{cost}_t$ is the token budget consumed at the step. The first term rewards task-aligned capability gains\rev{ and the second adds an extra penalty for regressions on prioritized capabilities, which already lower the first term. Every step in our experiments consumes the same number of tokens, so the third term is constant. The fixed total $B$ and the update schedule enforce the budget.}

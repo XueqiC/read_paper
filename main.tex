@@ -1,17 +1,16 @@
 \documentclass{article} % For LaTeX2e
-% ICLR 2027 submission version. Authors are hidden automatically while
-% \iclrfinalcopy (below) stays commented out: the style file prints
-% "Anonymous authors / Paper under double-blind review" in place of \author.
-\usepackage{iclr2027_conference,times}
-
+% ICML 2027 submission version (converted from the ICLR 2027 version on 2026-12-28).
+% The style file hides the author list as long as the [accepted] option is not given.
 \usepackage[utf8]{inputenc} % allow utf-8 input
 \usepackage[T1]{fontenc}    % use 8-bit T1 fonts
-\usepackage{hyperref}       % hyperlinks
 \usepackage{url}            % simple URL typesetting
 \usepackage{booktabs}       % professional-quality tables
 \usepackage{amsfonts}       % blackboard math symbols
 \usepackage{nicefrac}       % compact symbols for 1/2, etc.
 \usepackage{microtype}      % microtypography
+\usepackage{hyperref}       % hyperlinks
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}       % review version; [preprint] or [accepted] later
 \usepackage{xcolor}
 \usepackage{multirow}
 \usepackage{enumitem}
@@ -41,26 +40,37 @@
 \theoremstyle{problem}
 \newtheorem{problem}[theorem]{Problem}
 
-\title{ReAD: Reinforcement-Guided Capability Distillation for Large Language Models}
-
-% Author names and affiliations were removed from this source for the
-% double-blind submission. Fill them in (see iclr2027_conference.tex for the
-% \author / \And / \AND format) and uncomment \iclrfinalcopy for camera-ready.
-\author{Anonymous authors}
-
 \newcommand{\xq}[1]{{\color{red}{#1}}}
 % Revision markup: text added or changed in the ICLR revision is shown in red.
 % Before submission, switch it off with:  \renewcommand{\rev}[1]{#1}
 \newcommand{\rev}[1]{#1}  % revision markup kept in the source; set to {{\color{red}{}#1}} to show changes in red
+% ICML version: text that is new or changed since the ICLR version is shown in blue.
+% Switch it off before submission with:  \renewcommand{\new}[1]{#1}
+\newcommand{\new}[1]{{\color{blue}{}#1}}
 % keep a heading with the lines that follow it (same idea as needspace.sty)
 \makeatletter
 \newcommand{\keepwithnext}[1]{\par\vskip\z@\@plus#1\penalty-100\vskip\z@\@plus-#1}
 \makeatother
 
-%\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+% up to three full-width floats at the top of a page, so that all of them stay within the eight pages
+\setcounter{dbltopnumber}{3}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dblfloatpagefraction}{0.8}
+\icmltitlerunning{ReAD: Reinforcement-Guided Capability Distillation}
 \begin{document}
 
-\maketitle
+\twocolumn[
+  \icmltitle{ReAD: Reinforcement-Guided Capability Distillation \\ for Large Language Models}
+
+  % Names and affiliations were removed from this source for the double-blind submission.
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.com}
+  \icmlkeywords{Knowledge Distillation, Large Language Models, Budget Allocation}
+
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 
 % ============================================================
 \begin{abstract}
@@ -76,7 +86,7 @@ Capability distillation specializes a smaller language model toward a specified 
 \input{conclusion}
 
 % ============================================================
-% Required / recommended statements (ICLR 2027 Author Guidelines):
+% Required statements (ICML 2027 Author Instructions): AI Disclosure and Impact,
 % placed at the end of the main text, before the references;
 % none of them counts toward the page limit.
 % ============================================================
@@ -85,14 +95,14 @@ Capability distillation specializes a smaller language model toward a specified 
 % ============================================================
 % References
 % ============================================================
-\bibliographystyle{iclr2027_conference}
+\bibliographystyle{icml2027}
 \bibliography{ref}
 
 \appendix
 % appendix only: allow up to three top floats per page so tables do not pile up at the end
 \setcounter{topnumber}{3}\setcounter{totalnumber}{5}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}
 
-\newpage
+\onecolumn
 \input{appendix}
 
 \end{document}

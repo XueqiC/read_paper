@@ -111,7 +111,7 @@ $\mathbf{83.90\pm1.00}$ & $\mathbf{31.30\pm0.55}$ & $\mathbf{35.60\pm0.55}$ & $\
 \label{tab:llama_150m}
 \end{table*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
   \includegraphics[width=0.84\linewidth]{figure/signif_legend.pdf}\\[1pt]
   \begin{subfigure}[b]{0.37\linewidth}
@@ -133,23 +133,9 @@ $\mathbf{83.90\pm1.00}$ & $\mathbf{31.30\pm0.55}$ & $\mathbf{35.60\pm0.55}$ & $\
   reported means and standard deviations (three seeds; blue circles 20M, orange
   squares 150M). Filled markers stay significant after Holm correction per panel and budget. Safe-refusal is shown as a reduction, so positive values favor ReAD in all panels.}}
   \label{fig:signif}
-\end{figure}
+\end{figure*}
 
-\subsection{RQ1: \rev{On-Target Performance under a Fixed Budget}}
-\label{subsec:exp_results}
-\label{subsec:rq1}
-
-\rev{Table~\ref{tab:llama_20m} reports on-target performance across separate distillation tasks. For each target capability, every baseline is distilled toward it alone, ReAD allocates supervision across capabilities for the same target, and all methods are scored on that target. ReAD has the highest mean on-target score for all eight targets at both budgets.} \rev{The
-largest margins are on Steerability at both budgets, followed by Code and Tool
-Use at $20$M and by Multilingual and Code at $150$M.} \rev{The baselines also differ from ReAD in how supervision is generated, so this comparison reflects the whole method. RQ2 compares allocation schedules under the same generator.} The Qwen results in Appendix~\ref{sec:app_experiment} show the same
-ordering, suggesting that the improvement is not tied to a single
-teacher--student pair. \rev{With three seeds, all sixteen differences are positive, and all but Reasoning at $150$M are significant before correction. After Holm correction over the eight capabilities, only Steerability at both budgets and Multilingual at $150$M remain significant (Figure~\ref{fig:signif}).}
-
-\rev{\textbf{Margin and teacher--student headroom.} The margin tends to grow with the teacher--student headroom (Spearman $\rho=0.74$ at $150$M, $p=0.04$). It is largest on Steerability and Multilingual, where the teacher leads by over $20$ points, and smallest on Reasoning ($1.8$ points). ReAD's gain over the student is $1.9\times$ that of the strongest baseline at $20$M and $1.3\times$ at $150$M, which suggests that the advantage is largest when tokens are scarce.}
-
-\rev{Figure~\ref{fig:radar} compares ReAD with three capability-specific methods. These methods concentrate gains on their own target, as Section~\ref{sec:emp_res} predicts, and ReAD scores at least as high on each.}
-
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
   \includegraphics[width=\linewidth]{figure/diagnostics.pdf}
   \vspace{-1.6em}
@@ -158,9 +144,9 @@ teacher--student pair. \rev{With three seeds, all sixteen differences are positi
   change (down), and (b) negative transfer at 150M. (c) Allocation schedules under a matched generator.}}
   \label{fig:diagnostics}
   \vspace{-0.8em}
-\end{figure}
+\end{figure*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
   \begin{subfigure}[b]{0.435\linewidth}
     \centering
@@ -187,7 +173,62 @@ teacher--student pair. \rev{With three seeds, all sixteen differences are positi
   baseline. }}
   \label{fig:ablation_radar}
   \vspace{-1.0em}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figure/rq2_legend.pdf}
+  \vspace{-1.5em}
+
+  \begin{subfigure}[t]{0.485\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figure/rq2_lineplot_reasoning.pdf}
+    \caption{Reasoning}
+    \label{fig:r2_reason}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.485\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figure/rq2_lineplot_math.pdf}
+    \caption{Math}
+    \label{fig:r2_math}
+  \end{subfigure}
+
+  \vspace{2pt}
+  \begin{subfigure}[t]{0.485\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figure/rq2_lineplot_tool_use.pdf}
+    \caption{Tool Use}
+    \label{fig:r2_tool}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.485\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figure/rq2_lineplot_lcu.pdf}
+    \caption{LCU}
+    \label{fig:r2_lcu}
+  \end{subfigure}
+
+  \caption{Performance versus token budget for four bottleneck capabilities\rev{ (mean $\pm$ std, three seeds)}.}
+  \label{fig:rq2_budget}
+  \vspace{-0.8em}
 \end{figure}
+
+\subsection{RQ1: \rev{On-Target Performance under a Fixed Budget}}
+\label{subsec:exp_results}
+\label{subsec:rq1}
+
+\rev{Table~\ref{tab:llama_20m} reports on-target performance across separate distillation tasks. For each target capability, every baseline is distilled toward it alone, ReAD allocates supervision across capabilities for the same target, and all methods are scored on that target. ReAD has the highest mean on-target score for all eight targets at both budgets.} \rev{The
+largest margins are on Steerability at both budgets, followed by Code and Tool
+Use at $20$M and by Multilingual and Code at $150$M.} \rev{The baselines also differ from ReAD in how supervision is generated, so this comparison reflects the whole method. RQ2 compares allocation schedules under the same generator.} The Qwen results in Appendix~\ref{sec:app_experiment} show the same
+ordering, suggesting that the improvement is not tied to a single
+teacher--student pair. \rev{With three seeds, all sixteen differences are positive, and all but Reasoning at $150$M are significant before correction. After Holm correction over the eight capabilities, only Steerability at both budgets and Multilingual at $150$M remain significant (Figure~\ref{fig:signif}).}
+
+\rev{\textbf{Margin and teacher--student headroom.} The margin tends to grow with the teacher--student headroom (Spearman $\rho=0.74$ at $150$M, $p=0.04$). It is largest on Steerability and Multilingual, where the teacher leads by over $20$ points, and smallest on Reasoning ($1.8$ points). ReAD's gain over the student is $1.9\times$ that of the strongest baseline at $20$M and $1.3\times$ at $150$M, which suggests that the advantage is largest when tokens are scarce.}
+
+\rev{Figure~\ref{fig:radar} compares ReAD with three capability-specific methods. These methods concentrate gains on their own target, as Section~\ref{sec:emp_res} predicts, and ReAD scores at least as high on each.}
+
+\input{table_equiv_budget}
 
 \subsection{RQ2: \rev{Allocation Schedules under a Matched Generator}}
 \label{subsec:rq2}
@@ -203,46 +244,6 @@ $0.28$--$0.42$) are smaller than those over the one-hot baselines, probably beca
 
 \subsection{RQ3: Budget Efficiency and Spillover}
 \label{subsec:rq3}
-
-\input{table_equiv_budget}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{figure/rq2_legend.pdf}
-  \vspace{-1.5em}
-
-  \begin{subfigure}[t]{0.24\columnwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figure/rq2_lineplot_reasoning.pdf}
-    \caption{Reasoning}
-    \label{fig:r2_reason}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[t]{0.24\columnwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figure/rq2_lineplot_math.pdf}
-    \caption{Math}
-    \label{fig:r2_math}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[t]{0.24\columnwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figure/rq2_lineplot_tool_use.pdf}
-    \caption{Tool Use}
-    \label{fig:r2_tool}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[t]{0.24\columnwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figure/rq2_lineplot_lcu.pdf}
-    \caption{LCU}
-    \label{fig:r2_lcu}
-  \end{subfigure}
-
-  \caption{Performance versus token budget for four bottleneck capabilities\rev{ (mean $\pm$ std, three seeds)}.}
-  \label{fig:rq2_budget}
-  \vspace{-0.8em}
-\end{figure}
 
 Figure~\ref{fig:rq2_budget} reports budget-scaling curves for Reasoning, Math,
 Tool Use, and LCU. ReAD achieves higher performance at \rev{every} budget\rev{

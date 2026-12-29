@@ -1,13 +1,21 @@
-% ICLR 2027: AI use statement (required), Ethics statement and
-% Reproducibility statement (recommended). All three go at the end of the
-% main text, before the references, and do not count toward the page limit.
+% ICML 2027: AI Disclosure Statement and Impact Statement are required for every submission. Both stand at the
+% end of the paper before the references and do not count toward the page limit.
 
-\keepwithnext{5\baselineskip}
-\subsection*{AI use statement}
+\section*{AI Disclosure Statement}
 
-\rev{We used generative AI tools to help with the grammar and wording of the manuscript. We did not use them to design the method or experiments, derive the theory, generate data, or interpret results. The authors verified all AI-assisted content and take responsibility for it.}
+% AUTHORS: please check and correct this text before submission. The earlier ICLR sentence ("we did not use them to
+% design the method or experiments, ... or interpret results") no longer describes how the study was done.
+\new{We used generative AI tools (large language model assistants) substantially in this work: to propose and refine
+experiment designs, to write and run code for training, evaluation, and analysis, to analyze results and prepare
+figures, to search related work, and to draft and edit text. The authors set the research questions, approved the
+experiments, and take full responsibility for the content of the paper.}
 
-\subsection*{Reproducibility statement}
+\section*{Impact Statement}
+
+\new{This paper presents work whose goal is to advance the field of machine learning. There are many potential societal
+consequences of our work, none of which we feel must be specifically highlighted here.}
+
+\section*{Reproducibility Statement}
 
 \rev{Sections~\ref{sec:method} and~\ref{subsec:exp_setup} describe the method and
 setup, Appendices~\ref{sec:bench_datasets}--\ref{sec:app_experiment} give the

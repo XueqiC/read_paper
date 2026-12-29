@@ -11,13 +11,15 @@ directions, and (ii) each measured capability is locally a differentiable
 readout $\tilde{\mathbf{s}}(\theta)$. Then, by Proposition~\ref{prop:transfer}, the
 change of each capability $c$ at step $t$ decomposes as}
 \begin{equation}
+\begin{aligned}
 \Delta s_{t,c}
-\approx
+&\approx
 \sum_{c'\in\mathcal{C}} w_{t,c'}\,\Gamma_{c,c'}(\theta_{t-1}),
-\qquad
+\\
 \Gamma_{c,c'}(\theta)
-:=
+&:=
 \nabla_\theta[\tilde{\mathbf{s}}(\theta)]_c^\top d_{c'}(\theta).
+\end{aligned}
 \label{eq:transfer_decomp_short}
 \end{equation}
 \rev{$\Gamma$ is a local analogue of the empirical transfer matrix. An off-diagonal entry is nonzero whenever the update direction for $c'$ is not orthogonal to the readout direction of $c$. Shared representations likely make this common, so budget given to one capability can alter others at every step.}
