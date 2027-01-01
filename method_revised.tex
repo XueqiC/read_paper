@@ -120,7 +120,7 @@ $\Delta\mathbf{s}^{\mathrm{probe}}_t=\mathbf{s}^{\mathrm{probe}}(S_{t+1})-\mathb
 \end{aligned}
 \label{eq:reward}
 \end{equation}
-Here $\mathcal{C}_{\mathrm{pri}}$ contains the top-$k$ \rev{(prioritized)} capabilities under $\mathbf{r}_\tau$, and $\mathrm{cost}_t$ is the token budget consumed at the step. The first term rewards task-aligned capability gains\rev{ and the second adds an extra penalty for regressions on prioritized capabilities, which already lower the first term. Every step in our experiments consumes the same number of tokens, so the third term is constant. The fixed total $B$ and the update schedule enforce the budget.}
+Here $\mathcal{C}_{\mathrm{pri}}$ contains the top-$k$ \rev{(prioritized)} capabilities under $\mathbf{r}_\tau$, and $\mathrm{cost}_t$ is the token budget consumed at the step. The first term rewards task-aligned capability gains\rev{ and the second adds an extra penalty for regressions on prioritized capabilities, which already lower the first term. Every step in our experiments consumes the same number of tokens, so the third term is constant. The fixed total $B$ and the update schedule enforce the budget.} \new{Over a run the first term telescopes to $\mathbf{r}_\tau^\top(\mathbf{s}^{\mathrm{probe}}(S_T)-\mathbf{s}^{\mathrm{probe}}(S_0))$. Only the spill term depends on the path, and it sets no floor on final capabilities.}
 
 \paragraph{Reward model and UCB allocation.}
 \rev{We append $(\mathbf{x}_t,\mathbf{w}_t,\widehat{R}_t)$ to a history buffer
